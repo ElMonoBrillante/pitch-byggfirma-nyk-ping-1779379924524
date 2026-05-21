@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Byggfirma Nyköping — Expert builders serving Nyköping &amp; Södermanland</title>
+  <meta name="description" content="Trusted builders delivering quality projects throughout Södermanland for over a decade" />
+
+  <!-- Tailwind CSS via CDN — zero build step required -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui'],
+          },
+          colors: {
+            primary: tailwind.resolveConfig({}).theme.colors['blue'] ?? tailwind.resolveConfig({}).theme.colors.blue,
+          },
+          animation: {
+            'fade-up': 'fadeUp 0.6s ease-out forwards',
+          },
+          keyframes: {
+            fadeUp: {
+              '0%': { opacity: '0', transform: 'translateY(24px)' },
+              '100%': { opacity: '1', transform: 'translateY(0)' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Palette-specific accent colours injected at build time */
+    :root {
+      --clr-accent:     #3b82f6;
+      --clr-accent-dark:#2563eb;
+      --clr-accent-light:#eff6ff;
+    }
+    .btn-primary {
+      background-color: var(--clr-accent);
+      color: #fff;
+      transition: background-color 0.2s ease, transform 0.15s ease;
+    }
+    .btn-primary:hover {
+      background-color: var(--clr-accent-dark);
+      transform: translateY(-2px);
+    }
+    .text-accent    { color: var(--clr-accent); }
+    .bg-accent      { background-color: var(--clr-accent); }
+    .bg-accent-light{ background-color: var(--clr-accent-light); }
+    .border-accent  { border-color: var(--clr-accent); }
+
+    /* Smooth scroll offset for fixed nav */
+    [id] { scroll-margin-top: 80px; }
+
+    /* Lazy-fade utility */
+    .opacity-0 { opacity: 0; }
+    .animate-fade-up { animation: fadeUp 0.6s ease-out forwards; }
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+
+<body class="font-sans antialiased text-gray-800 bg-white">
+
+  <!-- ═══════════════════════════════════════════════
+       NAVIGATION
+  ═══════════════════════════════════════════════ -->
+  <header class="fixed top-0 inset-x-0 z-50 bg-white/90 backdrop-blur-sm shadow-sm">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="#" class="text-xl font-bold text-accent tracking-tight">
+        Byggfirma Nyköping
+      </a>
+      <!-- Desktop nav -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-gray-600">
+        <a href="#services" class="hover:text-accent transition-colors">Services</a>
+        <a href="#about"    class="hover:text-accent transition-colors">About</a>
+        <a href="#contact"  class="hover:text-accent transition-colors">Contact</a>
+      </nav>
+      <a href="mailto:renovera@byggfirma-nykoping.se"
+         class="btn-primary hidden md:inline-flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold shadow-md">
+        Get Free Quote
+      </a>
+      <!-- Mobile menu toggle (CSS-only) -->
+      <label for="mobile-menu-toggle" class="md:hidden cursor-pointer p-2">
+        <svg class="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </label>
+    </div>
+    <!-- Mobile nav drawer -->
+    <input type="checkbox" id="mobile-menu-toggle" class="hidden peer" />
+    <div class="hidden peer-checked:block md:hidden bg-white border-t border-gray-100 px-6 py-4 space-y-3 text-sm font-medium text-gray-600">
+      <a href="#services" class="block hover:text-accent">Services</a>
+      <a href="#about"    class="block hover:text-accent">About</a>
+      <a href="#contact"  class="block hover:text-accent">Contact</a>
+      <a href="mailto:renovera@byggfirma-nykoping.se"
+         class="btn-primary inline-block mt-2 px-5 py-2.5 rounded-full text-sm font-semibold text-center">
+        Get Free Quote
+      </a>
+    </div>
+  </header>
+
+  <!-- ═══════════════════════════════════════════════
+       HERO
+  ═══════════════════════════════════════════════ -->
+  <section id="hero"
+           class="relative min-h-screen flex items-center justify-center text-white overflow-hidden">
+
+    <!-- Background image with dark overlay -->
+    <div class="absolute inset-0">
+      <img src="https://images.unsplash.com/photo-1617645861462-855c6660550b?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w5NTc1NDd8MHwxfHJhbmRvbXx8fHx8fHx8fDE3NzkzNzk5MjN8&ixlib=rb-4.1.0&q=80&w=1080"
+           alt="Construction &amp; Renovation"
+           class="w-full h-full object-cover" />
+      <div class="absolute inset-0 bg-gradient-to-r from-black/75 via-black/50 to-black/30"></div>
+    </div>
+
+    <!-- Hero content -->
+    <div class="relative z-10 max-w-4xl mx-auto px-6 text-center md:text-left">
+      <p class="text-sm font-semibold uppercase tracking-widest mb-4 opacity-80">
+        Construction &amp; Renovation
+      </p>
+      <h1 class="text-4xl md:text-6xl font-bold leading-tight mb-6 animate-fade-up">
+        Expert Construction &amp; Renovation in Nyköping
+      </h1>
+      <p class="text-lg md:text-xl text-gray-200 mb-10 max-w-2xl animate-fade-up"
+         style="animation-delay:0.15s; opacity:0">
+        Trusted builders delivering quality projects throughout Södermanland for over a decade
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start animate-fade-up"
+           style="animation-delay:0.3s; opacity:0">
+        <a href="mailto:renovera@byggfirma-nykoping.se"
+           class="btn-primary px-8 py-4 rounded-full text-base font-bold shadow-xl">
+          Get Free Quote
+        </a>
+        <a href="#services"
+           class="px-8 py-4 rounded-full text-base font-semibold border-2 border-white/60 hover:bg-white/10 transition-colors">
+          See Our Services ↓
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce">
+      <svg class="w-6 h-6 text-white/60" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" />
+      </svg>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       SERVICES
+  ═══════════════════════════════════════════════ -->
+  <section id="services" class="py-24 bg-gray-50">
+    <div class="max-w-6xl mx-auto px-6">
+      <div class="text-center mb-16">
+        <span class="text-sm font-semibold uppercase tracking-widest text-accent">What We Do</span>
+        <h2 class="mt-2 text-3xl md:text-4xl font-bold text-gray-900">Our Services</h2>
+      </div>
+      <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+        
+        <div class="fade-on-scroll opacity-0 bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+          <div class="text-4xl mb-4">🏗️</div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">Carport &amp; Garage Construction</h3>
+          <p class="text-gray-600 leading-relaxed">Custom-built garages and carports designed to protect your vehicles and add value to your property.</p>
+        </div>
+
+        <div class="fade-on-scroll opacity-0 bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+          <div class="text-4xl mb-4">🏡</div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">Deck &amp; Pool Deck Building</h3>
+          <p class="text-gray-600 leading-relaxed">Beautiful outdoor decks and pool surrounds that extend your living space and enhance your home.</p>
+        </div>
+
+        <div class="fade-on-scroll opacity-0 bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+          <div class="text-4xl mb-4">🚿</div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">Bathroom &amp; Laundry Renovation</h3>
+          <p class="text-gray-600 leading-relaxed">Complete bathroom and laundry room makeovers with modern fixtures and expert craftsmanship.</p>
+        </div>
+
+        <div class="fade-on-scroll opacity-0 bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+          <div class="text-4xl mb-4">👨‍🍳</div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">Kitchen Renovation &amp; Installation</h3>
+          <p class="text-gray-600 leading-relaxed">Transform your kitchen with professional renovation and installation services tailored to your needs.</p>
+        </div>
+
+        <div class="fade-on-scroll opacity-0 bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+          <div class="text-4xl mb-4">🏠</div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">Roofing &amp; Roof Replacement</h3>
+          <p class="text-gray-600 leading-relaxed">Expert roof laying, renovation, and replacement to protect your home for years to come.</p>
+        </div>
+
+        <div class="fade-on-scroll opacity-0 bg-white rounded-2xl p-8 shadow-sm hover:shadow-md transition-shadow border border-gray-100">
+          <div class="text-4xl mb-4">🔨</div>
+          <h3 class="text-xl font-bold text-gray-900 mb-3">Extensions &amp; Remodeling</h3>
+          <p class="text-gray-600 leading-relaxed">Expand your living space with quality extensions, renovations, and complete remodeling projects.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       ABOUT
+  ═══════════════════════════════════════════════ -->
+  <section id="about" class="py-24 bg-white">
+    <div class="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+      <!-- Text -->
+      <div>
+        <span class="text-sm font-semibold uppercase tracking-widest text-accent">Our Story</span>
+        <h2 class="mt-2 text-3xl md:text-4xl font-bold text-gray-900 mb-6">
+          Experienced Builders You Can Trust
+        </h2>
+        <p class="text-lg text-gray-600 leading-relaxed mb-8">
+          We are a well-established construction company in Södermanland with qualified personnel and a friendly approach. With years of experience in building and renovation, we&#039;ve built a strong network of skilled tradespeople including plumbers, tilers, HVAC installers, and sheet metal workers. This means we can handle your entire project from start to finish, so you don&#039;t need to hire multiple contractors.
+        </p>
+        <!-- Why us items -->
+        <ul class="space-y-4">
+          
+        <li class="flex items-start gap-3">
+          <span class="mt-1 flex-shrink-0 w-5 h-5 rounded-full bg-accent-light flex items-center justify-center text-accent text-xs font-bold">✓</span>
+          <div>
+            <span class="font-semibold text-gray-900">Complete Project Management</span>
+            <span class="text-gray-500"> — Our extensive network of qualified tradespeople means we handle every aspect of your project, eliminating the hassle of coordinating multiple contractors.</span>
+          </div>
+        </li>
+
+        <li class="flex items-start gap-3">
+          <span class="mt-1 flex-shrink-0 w-5 h-5 rounded-full bg-accent-light flex items-center justify-center text-accent text-xs font-bold">✓</span>
+          <div>
+            <span class="font-semibold text-gray-900">ROT Tax Deduction Eligible</span>
+            <span class="text-gray-500"> — As a private customer, you may qualify for ROT tax deductions, meaning you could pay as little as 70% of the labor cost.</span>
+          </div>
+        </li>
+
+        <li class="flex items-start gap-3">
+          <span class="mt-1 flex-shrink-0 w-5 h-5 rounded-full bg-accent-light flex items-center justify-center text-accent text-xs font-bold">✓</span>
+          <div>
+            <span class="font-semibold text-gray-900">Serving All of Södermanland</span>
+            <span class="text-gray-500"> — We work throughout the entire region including Oppeby, Harg, Brandholmen, Nyköping, Ekensberg, Bryngelstorp, and Isaksdal.</span>
+          </div>
+        </li>
+
+        <li class="flex items-start gap-3">
+          <span class="mt-1 flex-shrink-0 w-5 h-5 rounded-full bg-accent-light flex items-center justify-center text-accent text-xs font-bold">✓</span>
+          <div>
+            <span class="font-semibold text-gray-900">Free Quote, Book Anytime</span>
+            <span class="text-gray-500"> — Get a no-obligation price proposal and book online 24/7 at your convenience. We make getting started simple and straightforward.</span>
+          </div>
+        </li>
+        </ul>
+      </div>
+      <!-- Decorative accent block -->
+      <div class="relative hidden md:block">
+        <div class="bg-accent-light rounded-3xl h-96 w-full flex items-center justify-center">
+          <div class="text-center px-8">
+            <div class="text-7xl font-black text-accent opacity-20 select-none">
+              B
+            </div>
+            <p class="mt-4 text-accent font-semibold text-lg">Expert builders serving Nyköping &amp; Södermanland</p>
+          </div>
+        </div>
+        <!-- Floating badge -->
+        <div class="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow-xl p-6 w-44">
+          <p class="text-3xl font-black text-accent">✓</p>
+          <p class="text-sm font-semibold text-gray-700 mt-1">Trusted Local Experts</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       CONTACT / CTA BANNER
+  ═══════════════════════════════════════════════ -->
+  <section id="contact" class="py-24 bg-accent text-white">
+    <div class="max-w-4xl mx-auto px-6 text-center">
+      <h2 class="text-3xl md:text-5xl font-bold mb-6">Ready to Start Your Project?</h2>
+      <p class="text-lg text-white/80 mb-10 max-w-2xl mx-auto">Contact us today for a free, no-obligation quote. Tell us about your project and we&#039;ll provide you with a detailed proposal.</p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a href="mailto:renovera@byggfirma-nykoping.se"
+           class="inline-flex items-center justify-center gap-2 bg-white text-gray-900 font-bold px-10 py-4 rounded-full text-base shadow-xl hover:bg-gray-50 transition-colors">
+          Get Free Quote
+        </a>
+        <a href="tel:"
+          class="inline-flex items-center justify-center gap-2 border-2 border-white/40 text-white font-semibold px-10 py-4 rounded-full text-base hover:bg-white/10 transition-colors">
+          📞 &lt;UNKNOWN&gt;
+       </a>
+      </div>
+      <!-- Contact details -->
+      <div class="mt-16 flex flex-wrap justify-center gap-8 text-sm text-white/70">
+        <span>📞 &lt;UNKNOWN&gt;</span>
+<span>✉️ renovera@byggfirma-nykoping.se</span>
+<span>📍 Nyköping, Södermanland</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════════════════════════
+       FOOTER
+  ═══════════════════════════════════════════════ -->
+  <footer class="bg-gray-900 text-gray-400 py-10">
+    <div class="max-w-6xl mx-auto px-6 flex flex-col md:flex-row justify-between items-center gap-4">
+      <p class="font-semibold text-white">Byggfirma Nyköping</p>
+      <p class="text-sm">Construction &amp; Renovation · Nyköping, Södermanland</p>
+      <p class="text-xs">
+        &copy; 2026 Byggfirma Nyköping. All rights reserved.
+      </p>
+    </div>
+  </footer>
+
+  <!-- Intersection Observer for scroll-triggered fade-in animations -->
+  <script>
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('animate-fade-up');
+            entry.target.classList.remove('opacity-0');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    document.querySelectorAll('.fade-on-scroll').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
